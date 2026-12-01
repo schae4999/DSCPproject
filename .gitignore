@@ -1,15 +1,17 @@
-# Large datasets and generated files
-job_inputs/
-extracted_features/
-sample_features.csv
-*.tar.gz
+# Python environment
+.venv/
+__pycache__/
+*.pyc
 
-# HTCondor logs
-logs/
+# HTCondor outputs
 *.log
 *.out
 *.err
+log/
+out/
+error/
+*.dryrun
 
-# Python
-__pycache__/
-*.pyc
+# Containers and datasets
+*.sif
+*.tar.gz

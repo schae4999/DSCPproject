@@ -1,0 +1,19 @@
+Bootstrap: docker
+From: python:3.9-slim-bookworm
+
+%files
+  requirements.txt /opt/requirements.txt
+
+%post
+  chmod 1777 /tmp
+  apt-get update
+  apt-get install -y --no-install-recommends gcc g++
+  pip install --no-cache-dir -r /opt/requirements.txt
+  apt-get clean
+  rm -rf /var/lib/apt/lists/*
+
+%test
+  python3 --version
+  gcc --version
+  g++ --version
+  python3 -c "import tree_sitter, tree_sitter_c, tree_sitter_cpp, tree_sitter_java, tree_sitter_python"
