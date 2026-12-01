@@ -19,19 +19,7 @@ output_dir.mkdir(exist_ok=True)
 
 problems = {file.stem for file in metadata_dir.glob("*.csv")}
 
-# Identify successfully packaged problems from the previous run.
-with open("package_source_code_first.log") as f:
-  completed = {
-    line.split(":")[0]
-    for line in f
-    if line.startswith("p") and line.strip().endswith(", 0 missing")
-  }
-
-# Only process unfinished problems.
-problems = problems - completed
-
-print(f"Completed problems: {len(completed)}", flush=True)
-print(f"Remaining problems: {len(problems)}", flush=True)
+print(f"Problems to package: {len(problems)}", flush=True)
 
 current_problem = None
 wanted = set()

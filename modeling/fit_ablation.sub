@@ -1,0 +1,39 @@
+# Runs ablation models across five cross-validation folds.
+
+universe = vanilla
+
+executable = fit_ablation.sh
+arguments = $(model_id) $(test_fold)
+
+work_dir = /home/groups/STAT_DSCP/Group8_work
+container_dir = /staging/groups/STAT_DSCP
+
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+
+transfer_input_files = fit_ablation.R, $(work_dir)/clean_features.csv, $(work_dir)/folds.csv, file://$(container_dir)/R_tidyverse_FITSio.sif
+
+transfer_output_files = $(model_id)_fold_$(test_fold).csv
+
+transfer_output_remaps = "$(model_id)_fold_$(test_fold).csv=$(work_dir)/ablation_results/$(model_id)_fold_$(test_fold).csv"
+
+output = out/$(model_id)_fold_$(test_fold).out
+error = error/$(model_id)_fold_$(test_fold).err
+log = log/$(model_id)_fold_$(test_fold).log
+
+request_cpus = 1
+request_memory = 4GB
+request_disk = 4GB
+
+queue model_id, test_fold from (
+  A1 1
+  A1 2
+  A1 3
+  A1 4
+  A1 5
+  A2 1
+  A2 2
+  A2 3
+  A2 4
+  A2 5
+)

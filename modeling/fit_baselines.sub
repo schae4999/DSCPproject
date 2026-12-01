@@ -1,0 +1,27 @@
+# Evaluates baseline models across all five cross-validation folds.
+
+universe = vanilla
+
+executable = fit_baselines.sh
+
+work_dir = /home/groups/STAT_DSCP/Group8_work
+container_dir = /staging/groups/STAT_DSCP
+
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+
+transfer_input_files = fit_baselines.R, $(work_dir)/clean_features.csv, $(work_dir)/folds.csv, file://$(container_dir)/R_tidyverse_FITSio.sif
+
+transfer_output_files = baseline_results.csv
+
+transfer_output_remaps = "baseline_results.csv=$(work_dir)/evaluation/baseline_results.csv"
+
+output = out/fit_baselines.out
+error = error/fit_baselines.err
+log = log/fit_baselines.log
+
+request_cpus = 1
+request_memory = 2GB
+request_disk = 3GB
+
+queue
