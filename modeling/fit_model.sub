@@ -1,0 +1,48 @@
+# Fits regression models across cross-validation folds.
+
+universe = vanilla
+
+executable = fit_model.sh
+arguments = $(model_id) $(test_fold)
+
+work_dir = /home/groups/STAT_DSCP/Group8_work
+container_dir = /staging/groups/STAT_DSCP
+
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+
+transfer_input_files = fit_model.R, $(work_dir)/clean_features.csv, $(work_dir)/folds.csv, file://$(container_dir)/R_tidyverse_FITSio.sif
+
+transfer_output_files = model_$(model_id)_fold_$(test_fold).csv
+
+transfer_output_remaps = "model_$(model_id)_fold_$(test_fold).csv=$(work_dir)/model_results/model_$(model_id)_fold_$(test_fold).csv"
+
+output = out/model_$(model_id)_fold_$(test_fold).out
+error = error/model_$(model_id)_fold_$(test_fold).err
+log = log/model_$(model_id)_fold_$(test_fold).log
+
+request_cpus = 1
+request_memory = $(memory)GB
+request_disk = 4GB
+
+queue model_id, test_fold, memory from (
+  1 2 4
+  1 3 4
+  1 4 4
+  1 5 4
+  2 1 4
+  2 2 4
+  2 3 4
+  2 4 4
+  2 5 4
+  3 1 4
+  3 2 4
+  3 3 4
+  3 4 4
+  3 5 4
+  4 1 8
+  4 2 8
+  4 3 8
+  4 4 8
+  4 5 8
+)

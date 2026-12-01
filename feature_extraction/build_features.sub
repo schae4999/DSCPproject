@@ -1,0 +1,13 @@
+# Builds the Apptainer container in an interactive HTCondor job.
+
+log = build_features.log
+
+transfer_input_files = features.def, requirements.txt
+
++IsBuildJob = true
+
+request_cpus = 1
+request_memory = 4GB
+request_disk = 5GB
+
+queue

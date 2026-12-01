@@ -1,0 +1,26 @@
+# Runs feature extraction jobs independently for each problem.
+
+universe = vanilla
+
+executable = run_features.sh
+arguments = $(problem_id)
+
+work_dir = /home/groups/STAT_DSCP/Group8_work
+
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+
+transfer_input_files = extract_code_features.py, $(work_dir)/features.sif, $(work_dir)/job_inputs/$(problem_id).tar.gz
+
+transfer_output_files = $(problem_id)_features.csv
+transfer_output_remaps = "$(problem_id)_features.csv=$(work_dir)/features/$(problem_id)_features.csv"
+
+output = out/$(problem_id).out
+error = error/$(problem_id).err
+log = log/$(problem_id).log
+
+request_cpus = 1
+request_memory = 1GB
+request_disk = 1GB
+
+queue problem_id from problems.txt

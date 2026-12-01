@@ -1,0 +1,26 @@
+# Creates five balanced cross-validation folds.
+
+universe = vanilla
+
+executable = create_folds.sh
+
+work_dir = /home/groups/STAT_DSCP/Group8_work
+container_dir = /staging/groups/STAT_DSCP
+
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+
+transfer_input_files = create_folds.R, $(work_dir)/clean_features.csv, file://$(container_dir)/R_tidyverse_FITSio.sif
+
+transfer_output_files = folds.csv
+transfer_output_remaps = "folds.csv=$(work_dir)/folds.csv"
+
+output = create_folds.out
+error = create_folds.err
+log = create_folds.log
+
+request_cpus = 1
+request_memory = 2GB
+request_disk = 3GB
+
+queue

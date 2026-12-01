@@ -1,0 +1,17 @@
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# HTCondor outputs
+*.log
+*.out
+*.err
+log/
+out/
+error/
+*.dryrun
+
+# Containers and datasets
+*.sif
+*.tar.gz
