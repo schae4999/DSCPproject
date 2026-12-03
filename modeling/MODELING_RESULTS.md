@@ -160,6 +160,25 @@ The most important comparison for our research question is A1 versus M1: adding 
 
 **Finding:** Static source code features provide incremental predictive information beyond language and problem constraints. These are predictive comparisons, not estimates of causal effects.
 
+### 7.1. Per-language ablation (A1 vs. M1)
+
+To check whether static code features improved predictions across languages,
+we compared A1 (language and problem constraints) with M1 (the same predictors
+plus static code features). We pooled held-out errors for each language
+across the same five problem-grouped folds. Percentage reductions are
+relative to A1. A negative reduction indicates an increase in error.
+
+| Language | A1 MAE (ms) | M1 MAE (ms) | MAE reduction | A1 RMSE (ms) | M1 RMSE (ms) | RMSE reduction |
+|---|---:|---:|---:|---:|---:|---:|
+| C | 70.90 | 66.36 | 6.41% | 203.03 | 204.34 | -0.64% |
+| C++ | 107.84 | 101.83 | 5.58% | 356.93 | 350.77 | 1.73% |
+| Java | 228.41 | 217.75 | 4.67% | 520.47 | 516.99 | 0.67% |
+| Python | 232.19 | 216.56 | 6.73% | 666.57 | 656.04 | 1.58% |
+
+**Finding:** Adding static code features reduced MAE in all four languages,
+with the largest percentage reduction in Python. RMSE decreased slightly
+for C++, Java, and Python and increased by 0.64% for C.
+
 ## 8. Main conclusions
 
 - Ordinary multiple linear regression performed better than the transformed alternatives tested.
